@@ -10,6 +10,7 @@ import { coinsSpendable, COIN_CAP_MANGAL, normalizeRefCode } from "@/lib/ambassa
 import { AMB_KEY, readLocal, REF_KEY, writeLocal } from "@/components/zvezda/amb-storage";
 import styles from "./mangal.module.css";
 import { PhoneInput } from "@/components/ui/PhoneInput";
+import { PayButton } from "@/components/ui/PayButton";
 
 const CART_KEY = "arsh:cart";
 const CONTACT_KEY = "arsh:contact";
@@ -273,6 +274,17 @@ export function MangalMenu({ items, settings, phone, phoneHref, menuOk }: Props)
             <button type="button" className={styles.primary} onClick={() => setDone(null)}>
               Хорошо
             </button>
+            {done.number && done.total ? (
+              <div style={{ marginTop: "16px" }}>
+                <PayButton 
+                  orderId={String(done.number)} 
+                  amountRub={done.total} 
+                  description={`Оплата заказа №${done.number}`} 
+                  label="Оплатить онлайн"
+                />
+              </div>
+            ) : null}
+
             <a href="/kabinet" className={styles.doneLink}>
               Мои заказы
             </a>
