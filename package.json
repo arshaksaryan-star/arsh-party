@@ -4,7 +4,7 @@
   "private": true,
   "description": "Arsh Party — всё для праздника: пять направлений, пять звёзд.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "NODE_TLS_REJECT_UNAUTHORIZED=0 next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit"
@@ -13,7 +13,8 @@
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "undici": "^8.14.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
